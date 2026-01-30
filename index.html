@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Game PKn Kelas 2 - Keberagaman</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#a8e6cf,#dcedc1);
+    text-align:center;
+    margin:0;
+}
+header{
+    background:#2e7d32;
+    color:white;
+    padding:15px;
+}
+.container{
+    padding:20px;
+}
+.card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    max-width:700px;
+    margin:auto;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+.soal{
+    font-size:22px;
+    margin-bottom:15px;
+}
+.gambar{
+    font-size:80px;
+}
+button{
+    padding:12px 20px;
+    font-size:18px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+.benar{background:#4caf50;color:white;}
+.salah{background:#f44336;color:white;}
+#hasil{
+    font-size:40px;
+    margin-top:15px;
+}
+footer{
+    margin-top:20px;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Game Interaktif PKn Kelas 2</h2>
+<p>Keberagaman dan Menghargai Bersama</p>
+</header>
+
+<div class="container">
+<div class="card">
+<div id="nomor"></div>
+<div class="gambar" id="gambar">👫</div>
+<div class="soal" id="soal"></div>
+
+<button onclick="jawab(true)">👍 Ya</button>
+<button onclick="jawab(false)">👎 Tidak</button>
+
+<div id="hasil"></div>
+</div>
+
+<footer>
+<p>Dibuat oleh: <b>Maedi, S.Pd., Gr.</b><br>
+SDN 02 Sungai Laur</p>
+</footer>
+</div>
+
+<script>
+// Musik latar (Web Audio)
+const audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type="sine";
+osc.frequency.value=220;
+gain.gain.value=0.03;
+osc.connect(gain).connect(audioCtx.destination);
+osc.start();
+
+// Data soal (25)
+const soal = [
+{q:"Apakah kita harus berteman dengan semua teman walau berbeda?", a:true, g:"🤝"},
+{q:"Apakah mengejek teman itu perbuatan baik?", a:false, g:"😢"},
+{q:"Apakah berbeda warna kulit itu hal yang wajar?", a:true, g:"🌈"},
+{q:"Bolehkah kita memilih teman hanya yang sama dengan kita?", a:false, g:"🙅"},
+{q:"Apakah saling menghormati membuat kita rukun?", a:true, g:"🏠"},
+{q:"Apakah boleh memaksakan pendapat kepada teman?", a:false, g:"❌"},
+{q:"Apakah teman yang berbeda agama harus dihormati?", a:true, g:"🕌⛪"},
+{q:"Apakah bekerja sama itu baik?", a:true, g:"🧩"},
+{q:"Apakah bertengkar membuat persahabatan kuat?", a:false, g:"⚡"},
+{q:"Apakah kita harus mendengarkan pendapat teman?", a:true, g:"👂"},
+{q:"Apakah menertawakan teman itu baik?", a:false, g:"😞"},
+{q:"Apakah gotong royong itu contoh kebersamaan?", a:true, g:"🧹"},
+{q:"Apakah perbedaan membuat kita saling belajar?", a:true, g:"📘"},
+{q:"Apakah kita boleh membenci teman yang berbeda?", a:false, g:"💔"},
+{q:"Apakah bermain bersama itu menyenangkan?", a:true, g:"⚽"},
+{q:"Apakah kita harus berbagi dengan teman?", a:true, g:"🍎"},
+{q:"Apakah mengejek fisik teman itu sopan?", a:false, g:"🚫"},
+{q:"Apakah saling membantu itu perbuatan baik?", a:true, g:"🤲"},
+{q:"Apakah teman yang berbeda suku tetap saudara?", a:true, g:"👨‍👩‍👧"},
+{q:"Apakah marah-marah membuat masalah selesai?", a:false, g:"😡"},
+{q:"Apakah meminta maaf itu perbuatan baik?", a:true, g:"🙏"},
+{q:"Apakah menghargai teman itu wajib?", a:true, g:"⭐"},
+{q:"Apakah menolong teman itu sikap terpuji?", a:true, g:"💪"},
+{q:"Apakah kita boleh meremehkan teman?", a:false, g:"⬇️"},
+{q:"Apakah keberagaman membuat Indonesia indah?", a:true, g:"🇮🇩"}
+];
+
+let i=0;
+
+function baca(teks){
+    speechSynthesis.cancel();
+    let u = new SpeechSynthesisUtterance(teks);
+    u.lang="id-ID";
+    speechSynthesis.speak(u);
+}
+
+function tampil(){
+    document.getElementById("nomor").innerHTML="<b>Soal No. "+(i+1)+"</b>";
+    document.getElementById("soal").innerText=soal[i].q;
+    document.getElementById("gambar").innerText=soal[i].g;
+    document.getElementById("hasil").innerHTML="";
+    baca(soal[i].q);
+}
+
+function jawab(j){
+    if(j===soal[i].a){
+        document.getElementById("hasil").innerHTML="✔";
+    }else{
+        document.getElementById("hasil").innerHTML="✖";
+    }
+    i++;
+    if(i<soal.length){
+        setTimeout(tampil,1200);
+    }else{
+        document.getElementById("soal").innerText="🎉 Game Selesai 🎉";
+        baca("Game selesai. Terima kasih sudah bermain.");
+    }
+}
+
+document.body.onclick=()=>audioCtx.resume();
+tampil();
+</script>
+
+</body>
+</html>
